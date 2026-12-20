@@ -7,6 +7,21 @@
   --vert-olive: #b5c78f;
   --gris-footer: #303030;
   --blanc: #FFFFFF;
+
+  /* Palette page Fosse pédologique */
+  --marron-fosse: #472C1A;
+  --marron-video-fosse: #33271A;
+  --marron-echantillons: #332C24;
+  --gris-horizons: #4F4B46;
+  --gris-fiche: #3D3934;
+  --brun-observer: #826F5A;
+  --brun-h1: #6A5E58;
+  --brun-h2: #8C776C;
+  --brun-h3: #845638;
+  --brun-h4: #9D6236;
+  --ocre-fosse: #AA8258;
+  --ocre-carte: #C39D75;
+
   --rayon: 14px;
   --rayon-pilule: 999px;
   --ombre: 0 6px 18px rgba(0, 0, 0, 0.15);
@@ -70,8 +85,14 @@ ul {
   max-width: 1192px;
 }
 
-/* À propos : marge de 150px (largeur utile 1140px) */
-.section-apropos .conteneur {
+/* À propos & Fosse : marge de 150px (largeur utile 1140px) */
+.section-apropos .conteneur,
+.banniere-fosse .conteneur,
+.section-realiser-fosse .conteneur,
+.section-observer-horizons .conteneur,
+.section-decouvrir-horizons .conteneur,
+.section-echantillons .conteneur,
+.section-video-fosse .conteneur {
   max-width: 1180px;
 }
 
@@ -542,14 +563,11 @@ header {
 
 .ligne-inverse {
   transform: rotate(-3deg);
+  grid-template-columns: 1.5fr 1fr;
 }
 
 .ligne-etape-carto:last-child {
   margin-bottom: 0;
-}
-
-.ligne-inverse {
-  grid-template-columns: 1.5fr 1fr;
 }
 
 .titre-etape-carto {
@@ -632,6 +650,257 @@ header {
   background-color: var(--vert-clair);
   padding: 36px 0;
   text-align: center;
+}
+
+/* ===== FOSSE PÉDOLOGIQUE ===== */
+.banniere-fosse {
+  position: relative;
+  min-height: 480px;
+  padding: 72px 0;
+  display: flex;
+  align-items: center;
+  background-color: var(--marron-video-fosse);
+  overflow: hidden;
+}
+
+.banniere-fosse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(20, 15, 10, 0.78), rgba(20, 15, 10, 0.42));
+}
+
+.banniere-fosse .conteneur {
+  position: relative;
+  z-index: 2;
+}
+
+.banniere-fosse-contenu {
+  max-width: 820px;
+}
+
+.banniere-fosse h1 {
+  font-size: 36px;
+  color: var(--blanc);
+  margin-bottom: 10px;
+}
+
+.grille-infos-fosse {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.carte-info-fosse {
+  background-color: var(--vert-clair);
+  color: var(--marron-fosse);
+  font-size: 14px;
+  font-weight: 700;
+  padding: 14px 12px;
+  border-radius: var(--rayon);
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s ease;
+}
+
+.carte-info-fosse:hover {
+  transform: translateY(-4px);
+}
+
+.titre-pilule-vert {
+  display: inline-block;
+  background-color: var(--vert-clair);
+  color: var(--marron-fosse);
+  font-size: 22px;
+  padding: 10px 30px;
+  border-radius: var(--rayon-pilule);
+}
+
+.section-realiser-fosse {
+  background-color: var(--ocre-fosse);
+  padding: 56px 0 72px;
+  color: var(--marron-fosse);
+}
+
+.grille-etapes {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+
+.carte-etape {
+  background-color: var(--ocre-carte);
+  border-radius: var(--rayon);
+  padding: 18px 14px 22px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.carte-etape:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--ombre);
+}
+
+.entete-etape {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.numero-etape {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: var(--rayon-pilule);
+  background-color: var(--vert-clair);
+  color: var(--marron-fosse);
+  font-size: 15px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.carte-etape h3 {
+  font-size: 16px;
+}
+
+.carte-etape p {
+  font-size: 13px;
+}
+
+.section-observer-horizons {
+  background-color: var(--brun-observer);
+  padding: 64px 0;
+  color: var(--blanc);
+}
+
+.section-decouvrir-horizons {
+  background-color: var(--gris-horizons);
+  padding: 64px 0;
+  color: var(--blanc);
+}
+
+.section-echantillons {
+  background-color: var(--marron-echantillons);
+  padding: 64px 0;
+  color: var(--blanc);
+}
+
+.grille-fosse {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  gap: 48px;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.image-fosse-verticale {
+  width: 100%;
+  max-width: 280px;
+  height: 360px;
+  margin: 0 auto;
+  object-fit: cover;
+  border-radius: var(--rayon);
+  background-color: #d9d9d9;
+}
+
+.image-fosse {
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  object-fit: cover;
+  border-radius: var(--rayon);
+  background-color: #d9d9d9;
+}
+
+.contenu-fosse p {
+  font-size: 15px;
+  margin-bottom: 18px;
+}
+
+.contenu-fosse h3 {
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.liste-limites,
+.liste-fiche {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 15px;
+}
+
+.liste-prelevement {
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 15px;
+}
+
+.pile-horizons {
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+.couche-horizon {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 24px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--blanc);
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.couche-horizon:hover {
+  transform: translateX(6px);
+  filter: brightness(1.08);
+}
+
+.horizon-h1 { background-color: var(--brun-h1); }
+.horizon-h2 { background-color: var(--brun-h2); }
+.horizon-h3 { background-color: var(--brun-h3); }
+.horizon-h4 { background-color: var(--brun-h4); }
+
+.couche-horizon.actif {
+  border: 1.5px solid var(--blanc);
+}
+
+.fiche-horizon {
+  background-color: var(--gris-fiche);
+  border-radius: var(--rayon);
+  padding: 28px 32px;
+}
+
+.fiche-horizon h3 {
+  font-size: 20px;
+  margin-bottom: 16px;
+}
+
+.section-video-fosse {
+  background-color: var(--marron-video-fosse);
+  padding: 64px 0;
+}
+
+.video-fosse {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.suite-fosse {
+  text-align: center;
+  margin-top: 36px;
 }
 
 /* ===== À PROPOS ===== */
@@ -879,7 +1148,7 @@ footer hr {
   color: var(--vert-clair);
 }
 
-/* ===== ANIMATIONS ===== */
+/* ===== ANIMATIONS 100 % CSS ===== */
 @keyframes apparition {
   from {
     opacity: 0;
@@ -905,6 +1174,14 @@ footer hr {
 .carte-marron-carto,
 .image-carte-parcelle,
 .cadre-video,
+.banniere-fosse-contenu,
+.carte-info-fosse,
+.carte-etape,
+.image-fosse-verticale,
+.image-fosse,
+.pile-horizons,
+.fiche-horizon,
+.suite-fosse,
 .banniere-apropos .conteneur,
 .photo-profil,
 .bloc-apropos,
@@ -926,6 +1203,12 @@ footer hr {
   .carte-marron-carto,
   .image-carte-parcelle,
   .cadre-video,
+  .carte-etape,
+  .image-fosse-verticale,
+  .image-fosse,
+  .pile-horizons,
+  .fiche-horizon,
+  .suite-fosse,
   .photo-profil,
   .bloc-apropos {
     animation-timeline: view();
@@ -986,6 +1269,7 @@ footer hr {
   .grille-categories,
   .ligne-etape-carto,
   .ligne-inverse,
+  .grille-fosse,
   .grille-apropos,
   .grille-formulaire {
     grid-template-columns: 1fr;
@@ -995,14 +1279,18 @@ footer hr {
     text-align: center;
   }
 
-  .grille-outils-carto {
+  .grille-outils-carto,
+  .grille-infos-fosse,
+  .grille-etapes {
     grid-template-columns: repeat(2, 1fr);
   }
 
   .titre-etape-carto,
   .titre-droit,
   .carte-marron-carto,
-  .carte-gauche {
+  .carte-gauche,
+  .ligne-etape-carto,
+  .ligne-inverse {
     transform: none;
   }
 
@@ -1050,6 +1338,10 @@ footer hr {
     height: auto;
   }
 
+  .grille-fosse {
+    gap: 32px;
+  }
+
   .grille-apropos {
     text-align: center;
     gap: 32px;
@@ -1068,6 +1360,10 @@ footer hr {
 
   .banniere-texte h1 {
     font-size: 28px;
+  }
+
+  .banniere-fosse h1 {
+    font-size: 25px;
   }
 
   .banniere-sous-titre {
@@ -1098,7 +1394,8 @@ footer hr {
     font-size: 19px;
   }
 
-  .titre-pilule {
+  .titre-pilule,
+  .titre-pilule-vert {
     font-size: 17px;
     padding: 8px 18px;
   }
@@ -1112,7 +1409,9 @@ footer hr {
     height: 150px;
   }
 
-  .grille-outils-carto {
+  .grille-outils-carto,
+  .grille-infos-fosse,
+  .grille-etapes {
     grid-template-columns: 1fr;
   }
 
@@ -1133,6 +1432,19 @@ footer hr {
     min-height: 200px;
   }
 
+  .image-fosse-verticale {
+    height: 260px;
+  }
+
+  .couche-horizon {
+    padding: 14px 16px;
+    font-size: 14px;
+  }
+
+  .fiche-horizon {
+    padding: 20px 16px;
+  }
+
   .banniere-apropos h1 {
     font-size: 26px;
   }
@@ -1144,10 +1456,10 @@ footer hr {
   .bloc-apropos h2 {
     font-size: 22px;
   }
-  
+
   .bloc-apropos p {
     margin: 0 12px;
-  }  
+  }
 
   .carte-contact {
     padding: 24px 14px;
