@@ -1,3 +1,6 @@
+/* =========================================================
+   CartoDrone — Feuille de style complète
+   ========================================================= */
 @import url("https://fonts.googleapis.com/css2?family=Kameron:wght@400..700&display=swap");
 
 :root {
@@ -75,6 +78,14 @@ ul {
 .projet-interet .conteneur,
 .section-recommandation .conteneur {
   max-width: 1092px;
+}
+
+/* Analyses : marge de 195px (largeur utile 1050px) */
+.banniere-analyses .conteneur,
+.etape-analyse .conteneur,
+.section-resultats .conteneur,
+.section-ressources .conteneur {
+  max-width: 1090px;
 }
 
 /* Cartographie : marge de 144px (largeur utile 1152px) */
@@ -314,7 +325,6 @@ header {
   animation: flottement 4s ease-in-out infinite;
 }
 
-/* Section verte + Carte présentation */
 .projet-interet,
 .section-recommandation,
 .section-contact {
@@ -403,7 +413,6 @@ header {
   font-size: 15px;
 }
 
-/* Bandeau marron : 3 catégories */
 .section-marron {
   background-color: var(--marron);
   color: var(--blanc);
@@ -451,7 +460,6 @@ header {
   height: 22px;
 }
 
-/* Recommandation */
 .grille-recommandation {
   display: flex;
   justify-content: space-between;
@@ -903,6 +911,181 @@ header {
   margin-top: 36px;
 }
 
+/* ===== ANALYSES DU SOL ===== */
+.banniere-analyses {
+  background-color: var(--marron);
+  color: var(--blanc);
+  text-align: center;
+  padding: 72px 0;
+}
+
+.banniere-analyses h1 {
+  font-size: 38px;
+  max-width: 660px;
+  margin: 0 auto 20px;
+  line-height: 1.2;
+}
+
+.banniere-analyses p {
+  font-size: 16px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.section-methode-analyses {
+  background-color: var(--blanc);
+}
+
+.etape-analyse {
+  padding: 36px 0;
+  border-bottom: 1.5px solid #9e8f81;
+}
+
+.etape-analyse h2 {
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+.etape-analyse p {
+  font-size: 15px;
+  max-width: 760px;
+}
+
+.formule-conversion {
+  background-color: var(--vert-clair);
+  border-left: 5px solid var(--marron);
+  padding: 16px 20px;
+  max-width: 640px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.section-resultats {
+  background-color: var(--vert-clair);
+  padding: 56px 0 72px;
+}
+
+.section-resultats .entete-section h2 {
+  font-size: 26px;
+  margin-bottom: 6px;
+}
+
+.section-resultats .entete-section p {
+  font-size: 15px;
+}
+
+.grille-resultats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 36px 48px;
+}
+
+.carte-resultat {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--rayon);
+  overflow: hidden;
+  box-shadow: var(--ombre);
+  transition: transform 0.25s ease;
+}
+
+.carte-resultat:hover {
+  transform: translateY(-5px);
+}
+
+.resultat-haut {
+  background-color: var(--blanc);
+  padding: 24px 26px;
+  flex: 1;
+}
+
+.resultat-haut h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.resultat-valeur {
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.resultat-chiffre {
+  font-size: 36px;
+  font-weight: 700;
+}
+
+.resultat-texte {
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.resultat-besoin {
+  font-size: 14px;
+}
+
+.resultat-bas {
+  background-color: var(--marron);
+  color: var(--blanc);
+  padding: 20px 26px;
+  font-size: 14px;
+}
+
+.section-ressources {
+  background-color: var(--marron);
+  color: var(--blanc);
+  padding: 56px 0 64px;
+}
+
+.titre-ressources {
+  text-align: center;
+  font-size: 24px;
+  margin-bottom: 36px;
+}
+
+.grille-ressources {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.carte-ressource {
+  background-color: var(--marron-header);
+  border-radius: var(--rayon);
+  padding: 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: transform 0.25s ease;
+}
+
+.carte-ressource:hover {
+  transform: translateY(-4px);
+}
+
+.carte-ressource h3 {
+  font-size: 16px;
+}
+
+.carte-ressource p {
+  font-size: 14px;
+  flex: 1;
+}
+
+.carte-ressource a {
+  font-size: 13px;
+  text-decoration: underline;
+  overflow-wrap: break-word;
+}
+
+.carte-ressource a:hover {
+  color: var(--vert-clair);
+}
+
+.suite-analyses {
+  text-align: center;
+  margin-top: 40px;
+}
+
 /* ===== À PROPOS ===== */
 .banniere-apropos {
   position: relative;
@@ -1182,6 +1365,11 @@ footer hr {
 .pile-horizons,
 .fiche-horizon,
 .suite-fosse,
+.banniere-analyses .conteneur,
+.etape-analyse,
+.carte-resultat,
+.carte-ressource,
+.suite-analyses,
 .banniere-apropos .conteneur,
 .photo-profil,
 .bloc-apropos,
@@ -1209,6 +1397,10 @@ footer hr {
   .pile-horizons,
   .fiche-horizon,
   .suite-fosse,
+  .etape-analyse,
+  .carte-resultat,
+  .carte-ressource,
+  .suite-analyses,
   .photo-profil,
   .bloc-apropos {
     animation-timeline: view();
@@ -1270,6 +1462,8 @@ footer hr {
   .ligne-etape-carto,
   .ligne-inverse,
   .grille-fosse,
+  .grille-resultats,
+  .grille-ressources,
   .grille-apropos,
   .grille-formulaire {
     grid-template-columns: 1fr;
@@ -1366,6 +1560,14 @@ footer hr {
     font-size: 25px;
   }
 
+  .banniere-analyses {
+    padding: 48px 0;
+  }
+
+  .banniere-analyses h1 {
+    font-size: 26px;
+  }
+
   .banniere-sous-titre {
     font-size: 16px;
   }
@@ -1442,6 +1644,37 @@ footer hr {
   }
 
   .fiche-horizon {
+    padding: 20px 16px;
+  }
+
+  .etape-analyse {
+    padding: 28px 0;
+  }
+
+  .etape-analyse h2 {
+    font-size: 19px;
+  }
+
+  .formule-conversion {
+    padding: 14px;
+    font-size: 13px;
+    overflow-wrap: break-word;
+  }
+
+  .resultat-haut,
+  .resultat-bas {
+    padding: 18px 16px;
+  }
+
+  .resultat-chiffre {
+    font-size: 28px;
+  }
+
+  .resultat-texte {
+    font-size: 24px;
+  }
+
+  .carte-ressource {
     padding: 20px 16px;
   }
 
