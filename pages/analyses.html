@@ -34,14 +34,179 @@
 
 
   <main>
-    <h1>Analyses du sol</h1>
-
     <!-- TODO :
       Présentez les analyses physico-chimiques de vos échantillons (pH, azote,
       phosphore, potassium, matière organique…) : méthode, résultats, interprétation.
       Ajoutez au moins un lien vers une ressource web fiable.
       Ces résultats sont aussi ceux de analyseSol dans js/donnees.js.
     -->
+      <main>
+    <section class="banniere-analyses">
+      <div class="conteneur">
+        <h1>Analyses du sol : ce que contient notre parcelle</h1>
+        <p>
+          Pour savoir quelle culture convient, l'aspect du sol ne suffit pas : il faut connaître sa
+          composition. Nous avons analysé des échantillons prélevés dans la fosse pour mesurer le
+          pH, l'azote, le phosphore, le potassium, la matière organique et la texture.
+        </p>
+      </div>
+    </section>
+    <section class="section-methode-analyses">
+      <div class="etape-analyse">
+        <div class="conteneur">
+          <h2>1. Prélever les échantillons</h2>
+          <p>
+            Les échantillons viennent de la fosse pédologique, sur les 20 premiers centimètres du sol.
+            Chaque échantillon est un mélange de plusieurs prises, mis dans un sachet étiqueté avec
+            la parcelle, la profondeur et la date, puis envoyé au laboratoire.
+          </p>
+        </div>
+      </div>
+      <div class="etape-analyse">
+        <div class="conteneur">
+          <h2>2. Analyser : une méthode par paramètre</h2>
+          <p>
+            Exemple :<br>
+            Paramètre : pH eau<br>
+            Méthode courante : pH-mètre dans une suspension de terre et d'eau<br>
+            Unité rendue par le laboratoire : sans unité
+          </p>
+        </div>
+      </div>
+      <div class="etape-analyse">
+        <div class="conteneur">
+          <h2>3. Convertir en kg/ha</h2>
+          <div class="formule-conversion">
+            <p>masse de terre (t/ha) = 10 000 m² × profondeur (m) × densité apparente (t/m³)</p>
+            <p>quantité (kg/ha) = valeur du laboratoire (mg/kg) × masse de terre (t/ha) ÷ 1 000</p>
+            <p>P2O5 = P × 2,29</p>
+            <p>K2O = K × 1,205</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section-resultats">
+      <div class="conteneur">
+        <div class="entete-section">
+          <h2>Nos résultats</h2>
+          <p>Comparés aux besoins du maïs (valeurs indicatives, à vérifier avec le formateur d'agronomie)</p>
+        </div>
+        <div class="grille-resultats">
+          <!-- Carte 1 : pH -->
+          <article class="carte-resultat">
+            <div class="resultat-haut">
+              <h3>pH</h3>
+              <p class="resultat-valeur"><span class="resultat-chiffre">6,2</span> pH eau</p>
+              <p class="resultat-besoin">Plage tolérée par le maïs : 5,5 à 7,5</p>
+            </div>
+            <div class="resultat-bas">
+              <p>
+                Le pH de 6,2 est dans la plage tolérée par le maïs. Sous 5,5, l'aluminium et le
+                manganèse peuvent devenir toxiques pour les plantes.
+              </p>
+            </div>
+          </article>
+          <article class="carte-resultat">
+            <div class="resultat-haut">
+              <h3>Azote disponible</h3>
+              <p class="resultat-valeur"><span class="resultat-chiffre">62</span> kg N/ha</p>
+              <p class="resultat-besoin">Besoin du maïs : 100 kg N/ha</p>
+            </div>
+            <div class="resultat-bas">
+              <p>
+                Le sol fournit 62 kg N/ha pour un besoin de 100 : il manque 38 kg N/ha. Il s'agit
+                de l'azote disponible, pas de tout l'azote présent dans le sol.
+              </p>
+            </div>
+          </article>
+          <article class="carte-resultat">
+            <div class="resultat-haut">
+              <h3>Phosphore assimilable</h3>
+              <p class="resultat-valeur"><span class="resultat-chiffre">38</span> kg P2O5/ha</p>
+              <p class="resultat-besoin">Besoin du maïs : 40 kg P2O5/ha</p>
+            </div>
+            <div class="resultat-bas">
+              <p>
+                Le sol est presque suffisant : il ne manque que 2 kg P2O5/ha pour couvrir le
+                besoin du maïs.
+              </p>
+            </div>
+          </article>
+          <article class="carte-resultat">
+            <div class="resultat-haut">
+              <h3>Potassium échangeable</h3>
+              <p class="resultat-valeur"><span class="resultat-chiffre">85</span> kg K2O/ha</p>
+              <p class="resultat-besoin">Besoin du maïs : 70 kg K2O/ha</p>
+            </div>
+            <div class="resultat-bas">
+              <p>
+                Le sol dépasse le besoin du maïs de 15 kg K2O/ha : aucun apport de potassium
+                n'est nécessaire.
+              </p>
+            </div>
+          </article>
+          <article class="carte-resultat">
+            <div class="resultat-haut">
+              <h3>Matière organique</h3>
+              <p class="resultat-valeur"><span class="resultat-chiffre">2,1</span> %</p>
+              <p class="resultat-besoin">Minimum pour le maïs : 2 %</p>
+            </div>
+            <div class="resultat-bas">
+              <p>
+                Avec 2,1 %, la matière organique dépasse le minimum de 2 %. Elle retient les
+                éléments nutritifs et limite leur lessivage.
+              </p>
+            </div>
+          </article>
+          <article class="carte-resultat">
+            <div class="resultat-haut">
+              <h3>Texture</h3>
+              <p class="resultat-valeur"><span class="resultat-texte">Limono-argileuse</span></p>
+              <p class="resultat-besoin">Favorables au maïs : sablo-limoneuse, limoneuse, limono-argileuse</p>
+            </div>
+            <div class="resultat-bas">
+              <p>
+                Cette texture figure parmi celles que le maïs apprécie : elle retient l'eau sans
+                trop gêner l'enracinement.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section-ressources">
+      <div class="conteneur">
+        <h2 class="titre-ressources">Pour aller plus loin</h2>
+        <div class="grille-ressources">
+          <article class="carte-ressource">
+            <h3>FAO Soils Portal : propriétés chimiques du sol</h3>
+            <p>Comprendre le rôle du pH, de la matière organique et des éléments nutritifs.</p>
+            <a href="https://www.fao.org/soils-portal/soil-survey/soil-properties/chemical-properties/en/" target="_blank" rel="noopener noreferrer">
+              fao.org/fishery/static
+            </a>
+          </article>
+          <article class="carte-ressource">
+            <h3>FAO GLOSOLAN : procédures opératoires standard</h3>
+            <p>Les méthodes normalisées pour mesurer le pH, l'azote et le phosphore.</p>
+            <a href="https://www.fao.org/global-soil-partnership/glosolan/soil-analysis/standard-operating-procedures/en/" target="_blank" rel="noopener noreferrer">
+              Procédures opérationnelles standard
+            </a>
+          </article>
+          <article class="carte-ressource">
+            <h3>Soil Quality : de mg/kg à kg/ha</h3>
+            <p>La conversion avec la densité apparente, expliquée avec un exemple chiffré.</p>
+            <a href="https://khetitools.com/soil-testing-calculators/" target="_blank" rel="noopener noreferrer">
+              Calculateurs d'analyse du sol – convertisseur ppm à kg/ha et P à P2O5 | KhetiTools
+            </a>
+          </article>
+        </div>
+        <div class="suite-analyses">
+          <a href="recommandation.html" class="bouton-vert bouton-pilule">
+            Étape suivante : recommandation →
+          </a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
