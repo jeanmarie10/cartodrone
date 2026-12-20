@@ -34,8 +34,6 @@
   </header>
 
   <main>
-    <h1>Outil de recommandation de cultures</h1>
-
     <!-- TODO :
       L'utilisateur choisit une culture. La page lui indique :
       - si la culture peut réussir ou non dans les conditions actuelles du sol ;
@@ -43,6 +41,106 @@
       Les données sont dans js/donnees.js (chargé avant script.js, voir le <head>),
       la logique dans js/script.js, section OUTIL DE RECOMMANDATION.
     -->
+    <section class="banniere-recommandation">
+      <div class="conteneur">
+        <p class="surtitre-reco">OUTIL DE RECOMMANDATION</p>
+        <h1>QUELLE CULTURE POUR VOTRE SOL ?</h1>
+        <p class="description-reco">
+          Choisissez une culture : CartoDrone vous indique si elle peut réussir sur votre
+          parcelle et ce qu'il faut ajouter au sol.
+        </p>
+      </div>
+    </section>
+    <section class="section-outil-reco">
+      <div class="conteneur">
+        <p class="intro-reco">
+          Choisissez une culture. L'outil compare les analyses de notre parcelle aux besoins
+          de cette culture, puis indique ce qu'il faut apporter.
+        </p>
+        <div class="grille-outil-reco">
+          <article class="carte-sol">
+            <div class="selecteur-culture">
+              <label for="culture">Culture</label>
+              <select id="culture" name="culture">
+                <option value="mais" selected>Maïs</option>
+                <option value="manioc">Manioc</option>
+                <option value="riz">Riz pluvial</option>
+                <option value="tomate">Tomate</option>
+                <option value="arachide">Arachide</option>
+              </select>
+            </div>
+            <h2>Notre sol</h2>
+            <ul class="liste-sol">
+              <li><span>Parcelle</span><strong>[nom du lieu]</strong></li>
+              <li><span>Surface</span><strong>4 ha</strong></li>
+              <li><span>pH</span><strong>6,2</strong></li>
+              <li><span>Matière organique</span><strong>2,1 %</strong></li>
+              <li><span>Texture</span><strong>limono-argileuse</strong></li>
+              <li><span>Azote (N)</span><strong>62 kg/ha</strong></li>
+              <li><span>Phosphore (P2O5)</span><strong>38 kg/ha</strong></li>
+              <li><span>Potassium (K2O)</span><strong>85 kg/ha</strong></li>
+            </ul>
+            <a href="analyses.html" class="lien-details-analyses">Voir le détail des analyses</a>
+            <p class="note-sol">
+              Résultats de nos analyses de sol, convertis en kilogrammes par hectare.
+            </p>
+          </article>
+          <article class="carte-resultat-reco">
+            <span class="badge-statut">✓ Peut réussir, avec des apports</span>
+            <h2>Dans les conditions actuelles, le maïs peut réussir, avec des apports.</h2>
+            <ul class="liste-criteres">
+              <li><span>✓</span> pH de 6,2 : dans la plage du maïs (5,5 à 7,5)</li>
+              <li><span>✓</span> Texture limono-argileuse : favorable au maïs</li>
+              <li><span>✓</span> Matière organique de 2,1 % : au-dessus du minimum de 2 %</li>
+            </ul>
+            <div class="conteneur-tableau">
+              <table class="tableau-apports">
+                <thead>
+                  <tr>
+                    <th>Élément</th>
+                    <th>Dans le sol</th>
+                    <th>Besoin</th>
+                    <th>À ajouter par ha</th>
+                    <th>Pour les 4 ha</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Azote (N)</td>
+                    <td>62 kg</td>
+                    <td>100 kg</td>
+                    <td class="texte-apport">38 kg</td>
+                    <td class="texte-apport">152 kg</td>
+                  </tr>
+                  <tr>
+                    <td>Phosphore (P2O5)</td>
+                    <td>38 kg</td>
+                    <td>40 kg</td>
+                    <td class="texte-apport">2 kg</td>
+                    <td class="texte-apport">8 kg</td>
+                  </tr>
+                  <tr>
+                    <td>Potassium (K2O)</td>
+                    <td>85 kg</td>
+                    <td>70 kg</td>
+                    <td class="texte-suffisant">aucun apport</td>
+                    <td class="texte-suffisant">aucun apport</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="priorite-apport">
+              <strong>À apporter en priorité :</strong> l'azote (N), il en manque 38 kg par hectare.
+            </p>
+            <hr class="separateur-reco">
+            <p class="note-reco">
+              Besoins du maïs indicatifs : source à compléter, à vérifier avec le formateur
+              d'agronomie. Les quantités sont calculées avec les analyses de notre parcelle.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
