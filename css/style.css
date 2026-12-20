@@ -1,22 +1,3 @@
-/* =========================================================
-   CartoDrone — feuille de style (À ÉCRIRE)
-   Une seule feuille pour toutes les pages.
-
-   Règle du brief : aucun framework ni bibliothèque CSS
-   (pas de Bootstrap, Tailwind, Bulma…).
-
-   Conseils :
-   - partez de VOTRE maquette : couleurs, polices, espacements ;
-   - déclarez votre charte graphique en variables dans :root
-     (--couleur-principale, --police-titres…) et réutilisez-les ;
-   - écrivez d'abord pour le téléphone (mobile first), puis ajoutez
-     vos points de rupture dans la section RESPONSIVE
-     avec @media (min-width: …) ;
-   - respectez « réduire les animations » (prefers-reduced-motion) ;
-   - les classes ajoutées par le JavaScript (.ouvert, .actif…)
-     sont listées ici, en commentaire, pour s'y retrouver.
-   ========================================================= */
-
 @import url("https://fonts.googleapis.com/css2?family=Kameron:wght@400..700&display=swap");
 
 :root {
@@ -27,7 +8,7 @@
   --gris-footer: #303030;
   --blanc: #FFFFFF;
   --rayon: 14px;
-  --rayon-pilule: 50px;
+  --rayon-pilule: 999px;
   --ombre: 0 6px 18px rgba(0, 0, 0, 0.15);
 }
 
@@ -73,6 +54,33 @@ ul {
   padding: 0 20px;
 }
 
+/* ===== ALIGNEMENT DES MARGES FIGMA (base 1440px) ===== */
+/* Accueil : marge de 194px (largeur utile 1052px) */
+.banniere .conteneur,
+.projet-interet .conteneur,
+.section-recommandation .conteneur {
+  max-width: 1092px;
+}
+
+/* Cartographie : marge de 144px (largeur utile 1152px) */
+.banniere-carto .conteneur,
+.section-etapes-carto .conteneur,
+.section-carte-carto .conteneur,
+.section-video-carto .conteneur {
+  max-width: 1192px;
+}
+
+/* À propos : marge de 150px (largeur utile 1140px) */
+.section-apropos .conteneur {
+  max-width: 1180px;
+}
+
+/* Contact : marge de 171px (largeur utile 1098px) */
+.section-contact .conteneur {
+  max-width: 1138px;
+}
+
+/* ===== BOUTONS & TITRES COMMUNS ===== */
 .bouton-vert,
 .bouton-contour,
 .bouton-marron,
@@ -121,6 +129,11 @@ ul {
   background-color: var(--marron-header);
   transform: translateY(-3px);
   box-shadow: var(--ombre);
+}
+
+.bouton-pilule {
+  border-radius: var(--rayon-pilule);
+  padding: 14px 32px;
 }
 
 .entete-section {
@@ -208,8 +221,7 @@ header {
   color: var(--marron);
 }
 
-/* ===== CONTENU ===== */
-/* Page d'accueil */
+/* ===== ACCUEIL ===== */
 .banniere {
   position: relative;
   min-height: 540px;
@@ -217,6 +229,7 @@ header {
   display: flex;
   align-items: center;
   background-color: var(--marron);
+  overflow: hidden;
 }
 
 .banniere-fond {
@@ -323,7 +336,7 @@ header {
 .grille-interets {
   display: flex;
   gap: 48px;
-  max-width: 1000px;
+  max-width: 100%;
   margin: 0 auto;
 }
 
@@ -380,7 +393,7 @@ header {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 48px;
-  max-width: 1060px;
+  max-width: 1052px;
   margin: 0 auto;
 }
 
@@ -423,7 +436,7 @@ header {
   justify-content: space-between;
   align-items: center;
   gap: 40px;
-  max-width: 1000px;
+  max-width: 100%;
   margin: 0 auto;
 }
 
@@ -445,6 +458,182 @@ header {
   border-radius: var(--rayon);
 }
 
+/* ===== CARTOGRAPHIE ===== */
+.banniere-carto {
+  position: relative;
+  padding: 64px 0 56px;
+  background-color: var(--marron);
+  overflow: hidden;
+}
+
+.banniere-carto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(20, 26, 12, 0.8), rgba(20, 26, 12, 0.4));
+}
+
+.banniere-carto .conteneur {
+  position: relative;
+  z-index: 2;
+}
+
+.banniere-carto-haut {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 32px;
+}
+
+.grille-outils-carto {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-top: 36px;
+}
+
+.carte-outil {
+  background-color: var(--vert-clair);
+  color: var(--marron);
+  border-radius: var(--rayon);
+  padding: 18px 14px;
+  text-align: center;
+  transition: transform 0.25s ease;
+}
+
+.carte-outil:hover {
+  transform: translateY(-4px);
+}
+
+.icone-outil {
+  width: 28px;
+  height: 28px;
+  margin: 0 auto 8px;
+  object-fit: contain;
+}
+
+.carte-outil h2 {
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.carte-outil p {
+  font-size: 13px;
+}
+
+.section-etapes-carto {
+  background-color: var(--vert-clair);
+  padding: 64px 0;
+}
+
+.ligne-etape-carto,
+.ligne-inverse {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  align-items: center;
+  gap: 40px;
+  max-width: 100%;
+  margin: 0 auto 48px;
+}
+
+.ligne-etape-carto {
+  transform: rotate(3deg);
+}
+
+.ligne-inverse {
+  transform: rotate(-3deg);
+}
+
+.ligne-etape-carto:last-child {
+  margin-bottom: 0;
+}
+
+.ligne-inverse {
+  grid-template-columns: 1.5fr 1fr;
+}
+
+.titre-etape-carto {
+  font-size: 28px;
+  font-weight: 800;
+  text-align: center;
+  color: var(--marron);
+  transform: rotate(3deg);
+}
+
+.titre-droit {
+  transform: rotate(3deg);
+}
+
+.carte-marron-carto {
+  background-color: var(--marron);
+  color: var(--blanc);
+  padding: 30px 34px;
+  border-radius: 26px;
+  box-shadow: var(--ombre);
+  transform: rotate(20deg);
+}
+
+.carte-gauche {
+  transform: rotate(-2deg);
+}
+
+.carte-marron-carto h3 {
+  font-size: 20px;
+  margin-bottom: 12px;
+}
+
+.carte-marron-carto p {
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+.carte-marron-carto ul {
+  list-style: disc;
+  padding-left: 20px;
+  font-size: 14px;
+}
+
+.section-carte-carto {
+  background-color: var(--blanc);
+  padding: 56px 0;
+}
+
+.image-carte-parcelle {
+  width: 100%;
+  max-width: 960px;
+  min-height: 320px;
+  margin: 0 auto;
+  object-fit: contain;
+  border-radius: var(--rayon);
+}
+
+.section-video-carto {
+  background-color: var(--marron);
+  padding: 64px 0;
+}
+
+.cadre-video {
+  max-width: 900px;
+  margin: 0 auto;
+  aspect-ratio: 16 / 9;
+  background-color: var(--vert-clair);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--ombre);
+}
+
+.video-carto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.section-suite-carto {
+  background-color: var(--vert-clair);
+  padding: 36px 0;
+  text-align: center;
+}
+
 /* ===== À PROPOS ===== */
 .banniere-apropos {
   position: relative;
@@ -454,6 +643,7 @@ header {
   align-items: center;
   text-align: center;
   background-color: var(--marron);
+  overflow: hidden;
 }
 
 .banniere-apropos::after {
@@ -518,11 +708,11 @@ header {
   font-size: 17px;
 }
 
-/* ===== FORMULAIRES ===== */
+/* ===== CONTACT ===== */
 .carte-contact {
   background-color: var(--blanc);
   border-radius: var(--rayon);
-  max-width: 880px;
+  max-width: 100%;
   margin: 0 auto;
   padding: 44px 48px;
   box-shadow: var(--ombre);
@@ -689,7 +879,7 @@ footer hr {
   color: var(--vert-clair);
 }
 
-/* ===== ANIMATIONS (Accueil, À propos, Contact) ===== */
+/* ===== ANIMATIONS ===== */
 @keyframes apparition {
   from {
     opacity: 0;
@@ -711,6 +901,10 @@ footer hr {
 .carte-interet,
 .element-categorie,
 .grille-recommandation,
+.carte-outil,
+.carte-marron-carto,
+.image-carte-parcelle,
+.cadre-video,
 .banniere-apropos .conteneur,
 .photo-profil,
 .bloc-apropos,
@@ -718,10 +912,20 @@ footer hr {
   animation: apparition 0.7s ease-out both;
 }
 
+.bouton-vert:active,
+.bouton-contour:active,
+.bouton-marron:active,
+.bouton-envoyer:active {
+  transform: translateY(0) scale(0.97);
+}
+
 @supports (animation-timeline: view()) {
   .carte-interet,
   .element-categorie,
   .grille-recommandation,
+  .carte-marron-carto,
+  .image-carte-parcelle,
+  .cadre-video,
   .photo-profil,
   .bloc-apropos {
     animation-timeline: view();
@@ -737,7 +941,7 @@ footer hr {
   }
 }
 
-/* ===== RESPONSIVE ===== */
+/* ===== RESPONSIVE (Tablettes & Mobiles jusqu'à 300px) ===== */
 @media (max-width: 960px) {
   header {
     padding: 12px 16px;
@@ -778,10 +982,32 @@ footer hr {
   }
 
   .banniere .conteneur,
+  .banniere-carto-haut,
   .grille-categories,
+  .ligne-etape-carto,
+  .ligne-inverse,
   .grille-apropos,
   .grille-formulaire {
     grid-template-columns: 1fr;
+  }
+
+  .banniere-carto-haut {
+    text-align: center;
+  }
+
+  .grille-outils-carto {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .titre-etape-carto,
+  .titre-droit,
+  .carte-marron-carto,
+  .carte-gauche {
+    transform: none;
+  }
+
+  .ligne-inverse .titre-etape-carto {
+    order: -1;
   }
 
   .banniere-description {
@@ -851,6 +1077,8 @@ footer hr {
   .banniere-description,
   .carte-presentation p,
   .carte-interet p,
+  .carte-marron-carto p,
+  .carte-marron-carto li,
   .banniere-apropos p,
   .bloc-apropos p {
     font-size: 14px;
@@ -859,9 +1087,11 @@ footer hr {
   .bouton-vert,
   .bouton-contour,
   .bouton-marron,
-  .bouton-envoyer {
+  .bouton-envoyer,
+  .bouton-pilule {
     width: 100%;
     font-size: 14px;
+    padding: 12px 16px;
   }
 
   .carte-presentation h2 {
@@ -882,6 +1112,27 @@ footer hr {
     height: 150px;
   }
 
+  .grille-outils-carto {
+    grid-template-columns: 1fr;
+  }
+
+  .titre-etape-carto {
+    font-size: 22px;
+  }
+
+  .carte-marron-carto {
+    padding: 22px 16px;
+    border-radius: 18px;
+  }
+
+  .carte-marron-carto h3 {
+    font-size: 18px;
+  }
+
+  .image-carte-parcelle {
+    min-height: 200px;
+  }
+
   .banniere-apropos h1 {
     font-size: 26px;
   }
@@ -893,6 +1144,10 @@ footer hr {
   .bloc-apropos h2 {
     font-size: 22px;
   }
+  
+  .bloc-apropos p {
+    margin: 0 12px;
+  }  
 
   .carte-contact {
     padding: 24px 14px;

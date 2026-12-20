@@ -34,14 +34,105 @@
 
 
   <main>
-    <h1>Cartographie de la parcelle par drone</h1>
-
     <!-- TODO :
       Expliquez comment la parcelle a été cartographiée avec un drone et un GPS :
       planification de la mission, collecte, traitement, carte obtenue et surface.
       Ajoutez votre capsule vidéo et au moins un lien vers une ressource web fiable.
       Le détail complet va dans docs/rapport-cartographie.md.
     -->
+    <section class="banniere-carto">
+      <img src="../images/cartographie.jpg" alt="Vue aérienne d'une parcelle agricole" class="banniere-fond">
+      <div class="conteneur">
+        <div class="banniere-carto-haut">
+          <div class="banniere-texte">
+            <h1>Cartographie par drone</h1>
+            <p class="banniere-sous-titre">
+              De la collecte de données géographiques à la génération d'une carte précise d'une parcelle agricole.
+            </p>
+            <p class="banniere-description">
+              La cartographie par drone consiste à survoler la parcelle pour capturer des images haute
+              résolution géoréférencées, afin de produire une carte fidèle du terrain et faciliter le suivi agricole.
+            </p>
+          </div>
+        </div>
+        <div class="grille-outils-carto">
+          <article class="carte-outil">
+            <img src="" alt="Icône GPS" class="icone-outil">
+            <h2>GPS / RTK</h2>
+            <p>Relevé de coordonnées et bornes avec précision.</p>
+          </article>
+          <article class="carte-outil">
+            <img src="" alt="Icône Drone" class="icone-outil">
+            <h2>Drone</h2>
+            <p>Capture aérienne de photos géolocalisées.</p>
+          </article>
+          <article class="carte-outil">
+            <img src="" alt="Icône Photogrammétrie" class="icone-outil">
+            <h2>Photogrammétrie</h2>
+            <p>Assemblage d'images en orthophoto et relief.</p>
+          </article>
+          <article class="carte-outil">
+            <img src="" alt="Icône SIG" class="icone-outil">
+            <h2>SIG / QGIS</h2>
+            <p>Visualisation et analyse des cartes produites.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="section-etapes-carto">
+      <div class="conteneur">
+        <div class="ligne-etape-carto">
+          <h2 class="titre-etape-carto">AVANT LE VOL</h2>
+          <article class="carte-marron-carto">
+            <h3>Préparer la mission de cartographie</h3>
+            <p>Avant le décollage, il faut préparer le terrain et le matériel :</p>
+            <ul>
+              <li>Vérifier les conditions météo (vent faible, bonne luminosité)</li>
+              <li>Définir le plan et la zone de vol sur l'application</li>
+              <li>Calibrer le GPS et contrôler l'état des batteries</li>
+              <li>Placer des repères au sol si besoin de haute précision</li>
+              <li>Vérifier la sécurité autour de la parcelle</li>
+            </ul>
+          </article>
+        </div>
+        <div class="ligne-inverse">
+          <article class="carte-marron-carto carte-gauche">
+            <h3>Collecter et traiter les données</h3>
+            <p>Une fois le vol lancé, le drone suit le parcours programmé pour enregistrer les images :</p>
+            <ul>
+              <li>Réaliser le survol à altitude constante avec recouvrement</li>
+              <li>Contrôler le retour vidéo et la qualité des clichés</li>
+              <li>Transférer les images et coordonnées GPS sur ordinateur</li>
+              <li>Générer l'orthomosaïque et le modèle de terrain</li>
+              <li>Exporter la carte finale vers QGIS pour l'analyse</li>
+            </ul>
+          </article>
+          <h2 class="titre-etape-carto titre-droit">PENDANT ET APRÈS</h2>
+        </div>
+      </div>
+    </section>
+    <section class="section-carte-carto">
+      <div class="conteneur">
+        <img src="" alt="Carte de la parcelle réalisée par drone" class="image-carte-parcelle">
+      </div>
+    </section>
+    <section class="section-video-carto">
+      <div class="conteneur">
+        <div class="cadre-video">
+          <video controls poster="" class="video-carto">
+            <source src="" type="video/mp4">
+            Votre navigateur ne supporte pas la lecture vidéo.
+          </video>
+        </div>
+      </div>
+    </section>
+    <section class="section-suite-carto">
+      <div class="conteneur">
+        <a href="fosse.html" class="bouton-marron bouton-pilule">
+          Étape suivante : la fosse pédologique →
+        </a>
+      </div>
+    </section>
   </main>
 
  <footer>
